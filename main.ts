@@ -34,4 +34,10 @@ if (!written.equals(Buffer.from(ENTRY, "utf8"))) {
   fail("read-back mismatch: entry.txt does not match the entry text");
 }
 
+// Also verify the written file's character count equals the gated count.
+const writtenChars = [...written.toString("utf8")].length;
+if (writtenChars !== chars) {
+  fail(`read-back char count mismatch: entry.txt has ${writtenChars} characters, expected ${chars}`);
+}
+
 console.log(`wrote ${outPath} (${chars} characters)`);
